@@ -89,3 +89,7 @@ python -m unittest discover -s tests -v
 Desenvolvido por **Eduardo de Toledo Dias**.
 
 [Portfólio](https://dudxzz-25.github.io/portfolio-web/) · [GitHub](https://github.com/dudxzz-25) · [LinkedIn](https://www.linkedin.com/in/eduardo-de-toledo-dias-880b9834b/)
+
+## Segurança, qualidade e limitações operacionais
+
+Na carga de itens repetidos, o preço unitário é ponderado pela quantidade para preservar o valor total das linhas, em vez de usar média simples. O SQLite é uma base de demonstração; a carga recria tabelas. Antes de usar dados reais, trabalhe em staging e reconcilie contagens, chaves e valores.
