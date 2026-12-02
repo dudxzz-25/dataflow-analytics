@@ -97,8 +97,9 @@ def save(tables: dict[str, pd.DataFrame], db_path: Path = DB_PATH):
         # Duplicate product in same order can exist in source; aggregate first.
         items = (tables["order_items"]
                  .groupby(["order_id", "product_id"], as_index=False)
-                 .agg(quantity=("quantity", "sum"), unit_price=("unit_price", "mean")))
-        items["line_total"] = (items.quantity * items.unit_price).round(2)
+                 .agg(quantity=("quantity", "sum"), line_total=("line_total", "sum")))
+        items["unit_price"] = items["line_total"] / items["quantity"]
+        items["line_total"] = items["line_total"].round(2)
         items.to_sql("order_items", conn, if_exists="append", index=False)
 
 
