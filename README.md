@@ -1,3 +1,39 @@
+# DataFlow Analytics — Sales ETL & Data Quality
+
+[![CI](https://github.com/dudxzz-25/dataflow-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/dudxzz-25/dataflow-analytics/actions/workflows/ci.yml)
+
+A reproducible sales data pipeline that converts raw CSV files into clean, structured data for SQL analytics.
+
+**Business use case:** reduce manual preparation of recurring sales reports and establish a consistent data foundation for dashboards.
+
+## What is implemented
+
+- Customer, product, order and order-item ingestion.
+- Data cleaning, deduplication, numeric and date normalization, referential checks.
+- SQLite schema with constraints and indexes, plus analytical SQL queries.
+- Automated unit tests for transformation and loading.
+
+**Stack:** Python, Pandas, SQLite, SQL, unittest.
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+python scripts/generate_data.py
+python src/etl.py
+python -m unittest discover -s tests -v
+```
+
+The generated database is `data/processed/dataflow.db`. Explore it using [analytics.sql](sql/analytics.sql).
+
+**Scope:** demonstration data and local batch processing. Validate reconciliation and use staging before adapting to live business data.
+
+[Leia a documentação em português](#português-brasil)
+
+---
+
+## Português (Brasil)
+
 # DataFlow Analytics
 
 <p align="center">
